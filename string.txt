@@ -1,0 +1,45 @@
+// Q.1 Create react application which will take string as input from user and perform string operations given below:
+// a. Uppercase b. Lowercase c. Length of String d. Reverse of String.
+
+import React, { useState } from "react";
+
+function LoginForm() {
+  const [str, setStr] = useState("");
+  const [result, setResult] = useState("");
+
+  function uppercase() {
+    setResult(str.toUpperCase());
+  }
+
+  function lowercase() {
+    setResult(str.toLowerCase());
+  }
+
+  function length() {
+    setResult("Length = " + str.length);
+  }
+
+  function reverse() {
+    setResult(str.split("").reverse().join(""));
+  }
+
+  return (
+    <div>
+      <h2>String Operations</h2>
+      <input
+        type="text"
+        placeholder="Enter String"
+        value={str}
+        onChange={(e) => setStr(e.target.value)}
+      />
+      <br /><br />
+      <button onClick={uppercase}>Uppercase</button>
+      <button onClick={lowercase}>Lowercase</button>
+      <button onClick={length}>Length</button>
+      <button onClick={reverse}>Reverse</button>
+      <h3>Result: {result}</h3>
+    </div>
+  );
+}
+
+export default LoginForm;
